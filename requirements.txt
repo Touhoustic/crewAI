@@ -1,0 +1,17 @@
+# Red Team Crew — Python Dependencies
+# Install: pip install -r requirements.txt
+
+# ── Core ──────────────────────────────────────────────────────────────────────
+crewai>=0.80.0
+crewai-tools>=0.20.0
+
+# ── LLM Backends (choose one or both) ─────────────────────────────────────────
+# Option A: Groq (free cloud API — get key at https://console.groq.com)
+langchain-groq>=0.2.0
+
+# Option B: Ollama (local GPU — must have ollama running: https://ollama.ai)
+langchain-ollama>=0.2.0
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+rich>=13.7.0                # Colored console output
