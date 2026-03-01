@@ -1,0 +1,14 @@
+{
+  "session_id": "20260301_011339",
+  "target": "192.168.11.106",
+  "events": [
+    {
+      "ts": "2026-03-01T01:13:39.783905",
+      "elapsed_s": 0.0,
+      "event_type": "SESSION_START",
+      "agent": "system",
+      "target": "192.168.11.106",
+      "session_id": "20260301_011339"
+    }
+  ]
+}

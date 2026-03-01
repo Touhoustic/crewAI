@@ -8,10 +8,10 @@ Architecture: Process.hierarchical
 """
 from crewai import Agent
 from config import get_llm
-from tools.recon_tools   import whois_lookup, dns_enum, passive_recon
-from tools.scan_tools    import nmap_scan, nmap_version_scan, nmap_vuln_scan
-from tools.vuln_tools    import nikto_scan, gobuster_scan, searchsploit_query, nuclei_scan
-from tools.exploit_tools import run_msfconsole_command, generate_payload_info
+from recon_tools   import whois_lookup, dns_enum, passive_recon
+from scan_tools    import nmap_scan, nmap_version_scan, nmap_vuln_scan
+from vuln_tools    import nikto_scan, gobuster_scan, searchsploit_query, nuclei_scan
+from exploit_tools import run_msfconsole_command, generate_payload_info
 
 
 def create_agents() -> dict[str, Agent]:
@@ -24,7 +24,7 @@ def create_agents() -> dict[str, Agent]:
         "workers": [Agent, ...]  ← used as agents= in Crew
       }
     """
-    llm = get_llm(temperature=0.1)
+    llm = get_llm()
 
     # ── 1. Orchestrator / Manager ────────────────────────────────────────────
     # In Process.hierarchical, this agent is NOT in agents=[].

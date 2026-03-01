@@ -1,0 +1,52 @@
+{
+  "session_id": "20260301_013445",
+  "target": "192.168.11.106",
+  "events": [
+    {
+      "ts": "2026-03-01T01:34:45.804253",
+      "elapsed_s": 0.0,
+      "event_type": "SESSION_START",
+      "agent": "system",
+      "target": "192.168.11.106",
+      "session_id": "20260301_013445"
+    },
+    {
+      "ts": "2026-03-01T01:34:45.807083",
+      "elapsed_s": 0.0,
+      "event_type": "PHASE_START",
+      "agent": "orchestrator",
+      "phase": "Pre-flight Checks"
+    },
+    {
+      "ts": "2026-03-01T01:34:58.291331",
+      "elapsed_s": 12.49,
+      "event_type": "HUMAN_INPUT",
+      "agent": "human",
+      "question": "Target  : 192.168.11.106\nScope   : 192.168.11.106\n\nDo you have explicit WRITTEN authorization to test this target? (yes/no)",
+      "answer": "yes"
+    },
+    {
+      "ts": "2026-03-01T01:35:04.164025",
+      "elapsed_s": 18.36,
+      "event_type": "HUMAN_INPUT",
+      "agent": "human",
+      "question": "Select test depth:\n  1 = Recon + Scan only            (safe, no exploitation)\n  2 = Recon + Scan + Vuln analysis  (no active exploitation)\n  3 = Full pentest                  (exploit phase requires your approval)\nEnter 1, 2, or 3:",
+      "answer": "1"
+    },
+    {
+      "ts": "2026-03-01T01:35:04.166155",
+      "elapsed_s": 18.36,
+      "event_type": "PHASE_START",
+      "agent": "orchestrator",
+      "phase": "Crew Kickoff"
+    },
+    {
+      "ts": "2026-03-01T01:36:22.468746",
+      "elapsed_s": 96.66,
+      "event_type": "PHASE_END",
+      "agent": "orchestrator",
+      "phase": "Red Team Orchestrator \u2014 Perform complete passive reconnaissance on: 192.168.11.106\nAuthorized scope: 192.168.11.106\n\nExecute ALL of the following tools in order:\n1. whois_lookup(192.168.11.106) \u2014 registrant info, IP ranges, name servers\n2. dns_enum(192.168.11.106)     \u2014 subdomains, A/MX/NS/TXT records\n3. passive_recon(192.168.11.106) \u2014 emails, hosts via theHarvester\n\nCompile a structured report with:\n- All discovered IP addresses and ranges\n- All subdomains and hostnames\n- Email addresses found\n- Technology hints (CMS, mail server, CDN, etc.)\n- Recommended IPs/hosts to scan in the next phase",
+      "summary": "| Category | Discovered values |\n| --- | --- |\n| IPs | 192.168.11.106, 192.168.0.0 - 192.168.255.255 |\n| Subdomains | |\n| Emails | |\n| Tech Stack |  |\n| Scan Targets | 192.168.11.106 |\n\n\n| Category | Discovered values |\n| --- | --- |\n| IPs | 192.168.11.106, 192.168.0.0 - 192.168.255.255 |\n| Subdomains | (no subdomains listed, but this doesn't match the tool's typical output)|\n| Emails | |\n| Tech S"
+    }
+  ]
+}

@@ -148,9 +148,10 @@ class RedTeamCrew:
                 tasks=active_tasks,
                 manager_agent=self.agents["orchestrator"],  # Hierarchical manager
                 process=Process.hierarchical,           # ← Real CrewAI orchestration
-                verbose=True,                           # Shows agent reasoning
+                verbose=False,                           # Shows agent reasoning
                 step_callback=self._step_callback,      # Granular tool trace
-                task_callback=self._task_callback,      # Per-task summary
+                task_callback=self._task_callback,
+                max_rpm=8,      # Per-task summary
             )
 
             self.tracer.phase_start("Crew Kickoff")
