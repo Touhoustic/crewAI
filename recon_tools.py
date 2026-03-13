@@ -6,19 +6,20 @@ import shlex
 from crewai.tools import tool
 
 
-def _run(cmd: str, timeout: int = 60) -> str:
-    """Helper: run a shell command, return stdout+stderr."""
+def _run(cmd: str, timeout: int = 300, max_chars: int = 2000) -> str:
     try:
         result = subprocess.run(
             shlex.split(cmd),
             capture_output=True, text=True, timeout=timeout
         )
-        output = result.stdout.strip() or result.stderr.strip()
-        return output if output else f"[No output — exit code {result.returncode}]"
+        output = result.stdout.strip() or result.stderr.strip() or f"[exit {result.returncode}]"
+        if len(output) > max_chars:
+            output = output[:max_chars] + f"\n... [truncated — {len(output)} chars total]"
+        return output
     except subprocess.TimeoutExpired:
         return f"[TIMEOUT after {timeout}s]"
     except FileNotFoundError as e:
-        return f"[Tool not found: {e}. Install it on Kali.]"
+        return f"[Tool not found: {e}]"
     except Exception as e:
         return f"[Error: {e}]"
 

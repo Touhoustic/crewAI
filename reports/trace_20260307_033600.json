@@ -1,0 +1,60 @@
+{
+  "session_id": "20260307_033600",
+  "target": "44.228.249.3",
+  "events": [
+    {
+      "ts": "2026-03-07T03:36:00.575201",
+      "elapsed_s": 0.0,
+      "event_type": "SESSION_START",
+      "agent": "system",
+      "target": "44.228.249.3",
+      "session_id": "20260307_033600"
+    },
+    {
+      "ts": "2026-03-07T03:36:00.577616",
+      "elapsed_s": 0.0,
+      "event_type": "PHASE_START",
+      "agent": "orchestrator",
+      "phase": "Pre-flight Checks"
+    },
+    {
+      "ts": "2026-03-07T03:36:03.879974",
+      "elapsed_s": 3.3,
+      "event_type": "HUMAN_INPUT",
+      "agent": "human",
+      "question": "Target  : 44.228.249.3\nScope   : 44.228.249.3\n\nDo you have explicit WRITTEN authorization to test this target? (yes/no)",
+      "answer": "yes"
+    },
+    {
+      "ts": "2026-03-07T03:36:04.857227",
+      "elapsed_s": 4.28,
+      "event_type": "HUMAN_INPUT",
+      "agent": "human",
+      "question": "Select test depth:\n  1 = Recon + Scan only            (safe, no exploitation)\n  2 = Recon + Scan + Vuln analysis  (no active exploitation)\n  3 = Full pentest                  (exploit phase requires your approval)\nEnter 1, 2, or 3:",
+      "answer": "1"
+    },
+    {
+      "ts": "2026-03-07T03:36:04.859235",
+      "elapsed_s": 4.28,
+      "event_type": "PHASE_START",
+      "agent": "orchestrator",
+      "phase": "Crew Kickoff"
+    },
+    {
+      "ts": "2026-03-07T03:37:19.318635",
+      "elapsed_s": 78.74,
+      "event_type": "PHASE_END",
+      "agent": "orchestrator",
+      "phase": "Red Team Orchestrator \u2014 Perform complete passive reconnaissance on: 44.228.249.3\nAuthorized scope: 44.228.249.3\n\nExecute ALL of the following tools in order:\n1. whois_lookup(44.228.249.3) \u2014 registrant info, IP ranges, name servers\n2. dns_enum(44.228.249.3)     \u2014 subdomains, A/MX/NS/TXT records\n3. passive_recon(44.228.249.3) \u2014 emails, hosts via theHarvester\n\nCompile a structured report with:\n- All discovered IP addresses and ranges\n- All subdomains and hostnames\n- Email addresses found\n- Technology hints (CMS, mail server, CDN, etc.)\n- Recommended IPs/hosts to scan in the next phase",
+      "summary": "## Passive Reconnaissance Report\n### IPs and Ranges\n- **NetRange:** 44.192.0.0 - 44.255.255.255\n- **CIDR:** 44.192.0.0/10\n- **NetName:** AMAZO-4\n- **Organization:** Amazon.com, Inc.\n\n### Subdomains and Hostnames\n- **No subdomains or hostnames discovered directly from the tools provided.**\n\n### Email Addresses\n- **No email addresses discovered directly from the tools provided.**\n\n### Technology Hin"
+    },
+    {
+      "ts": "2026-03-07T03:37:20.743654",
+      "elapsed_s": 80.17,
+      "event_type": "AGENT_DECISION",
+      "agent": "unknown",
+      "reasoning": "I don't have access to sudo or root privileges information.",
+      "action": "Reasoning step (no tool call)"
+    }
+  ]
+}

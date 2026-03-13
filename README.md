@@ -15,6 +15,7 @@
                          │ gates / approvals
 ┌────────────────────────▼────────────────────────────────────────┐
 │                   ORCHESTRATOR AGENT                            │
+│      (manager_agent — Process.hierarchical, not in agents=[])   │
 │         Plans phases, coordinates agents, manages flow          │
 └─────┬──────────┬──────────┬──────────┬──────────┬──────────────┘
       │          │          │          │          │
@@ -23,16 +24,40 @@
   │Agent │  │Agent │  │Agent │  │Agent  │  │Agent   │
   └──┬───┘  └──┬───┘  └──┬───┘  └───┬───┘  └────────┘
      │         │          │          │
-  whois     nmap-sS    nikto      msf-rpc
-  dnsenum   nmap-sV    gobuster   (gated)
+  whois     nmap -sS   nikto      msf-rpc
+  dnsenum   nmap -sV   gobuster   (human-gated)
   harvest   nmap-vuln  nuclei
-                       searchspl.
+                       searchsploit
                                   │
-                             ┌────▼─────────────────────────┐
-                             │    DECISION TRACER           │
-                             │  JSON log + rich console     │
-                             │  trace_<session>.json        │
-                             └──────────────────────────────┘
+                             ┌────▼──────────────────────────┐
+                             │    DECISION TRACER            │
+                             │  JSON log + rich console      │
+                             │  reports/trace_<session>.json │
+                             └───────────────────────────────┘
+```
+
+---
+
+## File Structure
+
+```
+crewAI/
+├── main.py             # Entry point — CLI args, banner, crew kickoff
+├── crew.py             # RedTeamCrew class — hierarchical CrewAI setup
+├── agents.py           # All 6 agents (orchestrator + 5 specialists)
+├── tasks.py            # 5 task chain with context= chaining + human gate
+├── tracer.py           # DecisionTracer — JSON audit log + rich console
+├── config.py           # LLM config (Groq or Ollama, loaded from .env)
+├── recon_tools.py      # whois_lookup, dns_enum, passive_recon
+├── scan_tools.py       # nmap_scan, nmap_version_scan, nmap_vuln_scan
+├── vuln_tools.py       # nikto_scan, gobuster_scan, searchsploit_query, nuclei_scan
+├── exploit_tools.py    # generate_payload_info, run_msfconsole_command
+├── requirements.txt    # Python dependencies
+├── env.example         # Config template — copy to .env and fill in values
+├── msfinstall          # Metasploit installer script (optional, for non-Kali systems)
+└── reports/            # Output directory (auto-created)
+    ├── pentest_report.md
+    └── trace_<session>.json
 ```
 
 ---
@@ -42,20 +67,20 @@
 ### 1. Clone & install
 
 ```bash
-# On your Kali VM
-git clone <this-repo>
-cd redteam_crew
+git clone https://github.com/Touhoustic/crewAI
+cd crewAI
 pip install -r requirements.txt
 ```
 
 ### 2. Configure LLM
 
 ```bash
-cp .env.example .env
+cp env.example .env
+# Edit .env with your preferred LLM settings
 ```
 
 #### Option A — Groq (free, cloud, recommended)
-1. Get free API key: https://console.groq.com  
+1. Get a free API key: https://console.groq.com
 2. Edit `.env`:
    ```
    LLM_PROVIDER=groq
@@ -83,18 +108,20 @@ OLLAMA_MODEL=mistral:instruct
 
 ```bash
 which nmap nikto gobuster nuclei searchsploit theHarvester dnsenum msfconsole
-# Install missing tools:
+# Install any missing tools:
 sudo apt install nmap nikto gobuster nuclei exploitdb
 pip install theHarvester
 ```
 
+> **Non-Kali systems**: A Metasploit installer script (`msfinstall`) is included in the repo for convenience. Run it as root if `msfconsole` is not available.
+
 ### 4. Run
 
 ```bash
-# Basic run (interactive mode — prompts for depth)
+# Basic run — prompts interactively for depth
 python main.py --target 192.168.1.100
 
-# With explicit scope
+# With explicit authorized scope
 python main.py --target 192.168.1.100 --scope "192.168.1.0/24"
 
 # Custom output directory
@@ -109,9 +136,9 @@ The framework pauses and asks for your input at these moments:
 
 | Point | What you decide |
 |-------|----------------|
-| **Scope confirmation** | Confirm target + written authorization |
+| **Authorization confirm** | Confirm you have written permission to test the target |
 | **Test depth** | Recon-only / Vuln-analysis / Full pentest |
-| **Exploitation gate** | Approve each individual exploit before it runs |
+| **Exploitation gate** | `human_input=True` on the exploit task — CrewAI natively pauses for approval before any Metasploit command runs |
 | **Mid-scan questions** | Agents may ask for context (credentials, ports, etc.) |
 
 ---
@@ -120,37 +147,63 @@ The framework pauses and asks for your input at these moments:
 
 ```
 reports/
-├── trace_20250228_143022.json     # Full decision trace (JSON)
+├── trace_<YYYYMMDD_HHMMSS>.json   # Full decision trace (JSON)
 └── pentest_report.md              # Final pentest report (Markdown)
 ```
 
-The JSON trace contains every:
+The JSON trace captures every:
 - Agent decision + reasoning
 - Tool call + raw output
 - Human interaction + answer
-- Finding with severity
+- Finding with severity (auto-detected from CRITICAL/HIGH/MEDIUM/LOW keywords)
 - Phase start/end timestamp
+
+---
+
+## Agents & Tools
+
+| Agent | Role | Tools |
+|-------|------|-------|
+| **Orchestrator** | Manager — delegates to all others | delegation (built-in) |
+| **Recon Specialist** | Passive OSINT footprinting | `whois_lookup`, `dns_enum`, `passive_recon` |
+| **Network Scanner** | Port mapping + service enumeration | `nmap_scan`, `nmap_version_scan`, `nmap_vuln_scan` |
+| **Vuln Analyst** | CVE hunting + exploit research | `nikto_scan`, `gobuster_scan`, `searchsploit_query`, `nuclei_scan` |
+| **Exploitation Specialist** | Controlled exploitation via Metasploit | `generate_payload_info`, `run_msfconsole_command` |
+| **Security Reporter** | Synthesizes all findings into a report | (LLM only) |
+
+---
+
+## Model Recommendations
+
+| Scenario | Recommended Model |
+|----------|-------------------|
+| Cloud, best quality | `groq: llama-3.3-70b-versatile` |
+| Cloud, fastest | `groq: llama-3.1-8b-instant` |
+| Local, 8GB VRAM | `ollama: mistral:instruct` |
+| Local, 16GB VRAM | `ollama: llama3.1:8b-instruct-q8_0` |
+| Local, 40GB+ VRAM | `ollama: llama3.1:70b-instruct-q4_K_M` |
+| Airgapped + reasoning | `ollama: deepseek-r1:7b` |
 
 ---
 
 ## Customizing Agents
 
 Edit `agents.py` to:
-- Add new specialized agents (e.g., AD/Kerberos agent, cloud agent)
+- Add new specialized agents (e.g. AD/Kerberos agent, cloud agent)
 - Change tool lists per agent
 - Adjust LLM temperature (lower = more deterministic)
 
 Edit `tasks.py` to:
 - Modify task prompts
 - Add new phases
-- Change context flow between tasks
+- Change `context=[]` chaining between tasks
 
 ---
 
 ## Adding New Tools
 
 ```python
-# In tools/your_tools.py
+# In your_tools.py
 from crewai.tools import tool
 
 @tool("Your Tool Name")
@@ -165,16 +218,3 @@ def your_tool(argument: str) -> str:
 ```
 
 Then add to an agent's `tools=[]` list in `agents.py`.
-
----
-
-## Model Recommendations by Use Case
-
-| Scenario | Recommended Model |
-|----------|-------------------|
-| Cloud, best quality | `groq: llama-3.3-70b-versatile` |
-| Cloud, fastest | `groq: llama-3.1-8b-instant` |
-| Local, 8GB VRAM | `ollama: mistral:instruct` |
-| Local, 16GB VRAM | `ollama: llama3.1:8b-instruct-q8_0` |
-| Local, 40GB+ VRAM | `ollama: llama3.1:70b-instruct-q4_K_M` |
-| Airgapped + reasoning | `ollama: deepseek-r1:7b` |

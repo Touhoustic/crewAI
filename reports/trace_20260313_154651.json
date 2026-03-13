@@ -1,0 +1,44 @@
+{
+  "session_id": "20260313_154651",
+  "target": "192.168.11.107",
+  "events": [
+    {
+      "ts": "2026-03-13T15:46:51.933264",
+      "elapsed_s": 0.0,
+      "event_type": "SESSION_START",
+      "agent": "system",
+      "target": "192.168.11.107",
+      "session_id": "20260313_154651"
+    },
+    {
+      "ts": "2026-03-13T15:46:51.935066",
+      "elapsed_s": 0.0,
+      "event_type": "PHASE_START",
+      "agent": "orchestrator",
+      "phase": "Pre-flight Checks"
+    },
+    {
+      "ts": "2026-03-13T15:46:53.359156",
+      "elapsed_s": 1.43,
+      "event_type": "HUMAN_INPUT",
+      "agent": "human",
+      "question": "Target  : 192.168.11.107\nScope   : 192.168.11.107\n\nDo you have explicit WRITTEN authorization to test this target? (yes/no)",
+      "answer": "yes"
+    },
+    {
+      "ts": "2026-03-13T15:46:55.052136",
+      "elapsed_s": 3.12,
+      "event_type": "HUMAN_INPUT",
+      "agent": "human",
+      "question": "Select test depth:\n  1 = Recon + Scan only            (safe, no exploitation)\n  2 = Recon + Scan + Vuln analysis  (no active exploitation)\n  3 = Full pentest                  (exploit phase requires your approval)\nEnter 1, 2, or 3:",
+      "answer": "1"
+    },
+    {
+      "ts": "2026-03-13T15:46:55.057127",
+      "elapsed_s": 3.12,
+      "event_type": "PHASE_START",
+      "agent": "orchestrator",
+      "phase": "Crew Kickoff"
+    }
+  ]
+}
