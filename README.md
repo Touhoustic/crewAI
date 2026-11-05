@@ -41,7 +41,7 @@
 ## File Structure
 
 ```
-crewAI/
+redteam-crew/
 ├── main.py             # Entry point — CLI args, banner, crew kickoff
 ├── crew.py             # RedTeamCrew class — hierarchical CrewAI setup
 ├── agents.py           # All 6 agents (orchestrator + 5 specialists)
@@ -67,8 +67,8 @@ crewAI/
 ### 1. Clone & install
 
 ```bash
-git clone https://github.com/Touhoustic/crewAI
-cd crewAI
+git clone https://github.com/Touhoustic/redteam-crew
+cd redteam-crew
 pip install -r requirements.txt
 ```
 

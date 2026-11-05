@@ -1,2 +1,11 @@
+# Python
+__pycache__/
+*.pyc
 venv/
+.venv/
+
+# Secrets
 .env
+
+# Generated pentest output (may contain target data)
+reports/
